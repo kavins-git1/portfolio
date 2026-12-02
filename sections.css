@@ -1,0 +1,42 @@
+/* Technology tiles and contact form, adapted from Kavin's references. */
+.section-head.centered{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:0 auto 2.45rem}
+.section-head.centered h2{line-height:1.03;background:linear-gradient(104deg,#f1fcff 8%,#7ceaff 58%,#bb9bff 95%);background-clip:text;color:transparent}
+.section-head.centered p:not(.label){max-width:56ch;margin:.9rem auto 0;color:#b5c3d3;font-size:clamp(1rem,2vw,1.2rem)}
+.section-head.centered .label{margin-bottom:.8rem}
+#skills .filters{justify-content:center;margin-bottom:1.75rem}
+#skills .logo-grid{margin:0;padding:0;list-style:none;background:transparent;width:100%;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.7rem,1.9vw,1.45rem);overflow:visible;align-items:stretch}
+.skill-tile{position:relative;display:flex;min-height:clamp(122px,13vw,172px);min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:1rem .5rem;border:1px solid #233248;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#102131a0,transparent 76%),#080e17;color:#dee7f2;text-align:center;line-height:1.3;isolation:isolate}
+.skill-tile img{display:block;width:clamp(35px,4.5vw,59px);height:clamp(35px,4.5vw,59px);object-fit:contain}
+.skill-tile span{font-size:clamp(.85rem,1.5vw,1.05rem);overflow-wrap:anywhere}
+.skill-tile::before{position:absolute;content:"";inset:0;background:radial-gradient(ellipse at 50% 50%,var(--tile-glow),transparent 69%);opacity:0;border-radius:inherit;z-index:-1;transition:opacity .28s ease}
+.skill-tile:hover{border-color:var(--tile-glow);box-shadow:0 10px 38px -19px var(--tile-glow)}
+.skill-tile:hover::before{opacity:.18}
+.skill-tile:hover img{filter:drop-shadow(0 0 10px var(--tile-glow))}
+html[data-reveal=on] .skill-tile{transition:opacity .44s ease var(--delay),transform .58s cubic-bezier(.22,.75,.27,1) var(--delay),border-color .23s,box-shadow .23s}
+.contact-layout{display:grid;grid-template-columns:minmax(0,740px) minmax(232px,1fr);gap:clamp(1.6rem,5vw,4.5rem);align-items:start;margin-top:2rem}
+.contact-form h3,.contact-aside h3{font-size:clamp(1.65rem,3.4vw,2.45rem);line-height:1.13;letter-spacing:-.035em;margin:0 0 1.45rem}
+.contact-form h3{color:#9feef9}
+.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.12rem}
+.contact-fields>div{min-width:0}.message-field{grid-column:1/-1}
+.contact-fields label{display:block;font-weight:650;margin-bottom:.47rem;font-size:.98rem}
+.contact-fields input,.contact-fields textarea{display:block;width:100%;border:1px solid #304355;border-radius:10px;background:#172635;color:#f2f9ff;font:inherit;padding:.82rem 1rem}
+.contact-fields input{min-height:51px}.contact-fields textarea{resize:vertical;min-height:150px}.contact-fields ::placeholder{color:#9db1c3}
+.contact-fields :focus-visible{outline:2px solid #8defff;outline-offset:3px}
+.draft-button{display:block;width:100%;min-height:57px;margin-top:1.4rem;border-radius:12px;border:1px solid #4263a3;background:linear-gradient(108deg,#173444,#151f39 70%,#222044);color:#dffbff;box-shadow:0 0 24px #527df336;font-size:1.12rem;font-weight:740}
+.draft-button:hover{border-color:#96edff;background:linear-gradient(108deg,#205068,#243660 70%,#373068)}
+.form-helper,.form-status{color:var(--muted);font-size:.91rem;line-height:1.55}.form-status{color:#a5effb}
+.contact-aside{border:1px solid #273b54;border-radius:15px;background:radial-gradient(ellipse at 100% 0%,#192945,#0b1422 83%);padding:1.35rem}
+.contact-aside h3{font-size:1.85rem;margin:0}.contact-aside p:not(.label){color:var(--muted);margin:.7rem 0 1.2rem}.contact-aside .outline{display:inline-flex;margin:.2rem .22rem .2rem 0;min-height:44px;align-items:center}
+@media(max-width:970px){#skills .logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.contact-layout{grid-template-columns:minmax(0,1.7fr) minmax(190px,1fr)}}
+@media(max-width:700px){#skills .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-layout{grid-template-columns:1fr}}
+@media(max-width:410px){#skills .logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-fields{grid-template-columns:1fr}}
+
+/* Keep the supplied portrait next to the name without displacing the reactor. */
+.hero-identity{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.45rem)}
+.hero-portrait{flex:none;width:clamp(76px,8.45vw,113px);aspect-ratio:1;padding:4px;border:1px solid #7cc5df;border-radius:50%;background:#102635;box-shadow:0 0 0 4px #58d9f617,0 0 22px #27aee644}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#14283a}
+.hero-identity .hero-label{margin:0 0 .64rem}
+.hero-identity h1{font-size:clamp(3.5rem,7.35vw,7.5rem)}
+@media(max-width:960px){.hero-identity h1{font-size:clamp(3.15rem,7.6vw,6rem)}}
+@media(max-width:700px){.hero-identity h1{font-size:clamp(3rem,12vw,6rem)}}
+@media(max-width:365px){.hero-portrait{width:65px}.hero-identity .hero-label{font-size:.68rem;letter-spacing:.08em}}

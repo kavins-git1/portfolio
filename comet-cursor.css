@@ -1,0 +1,6 @@
+/* The normal pointer stays visible. The comet is visual only. */
+.comet-pointer{position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none;overflow:hidden;display:none;opacity:0}
+.comet-pointer[data-active]{opacity:1}
+.comet-wake{fill:url(#comet-tail);filter:drop-shadow(0 0 5px #834fff)}
+.comet-core{fill:url(#comet-head);filter:drop-shadow(0 0 6px #a769ff) drop-shadow(0 0 10px #7c39ff)}
+@media(any-pointer:fine){html[data-motion=on] .comet-pointer{display:block}}

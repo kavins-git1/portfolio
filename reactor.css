@@ -1,0 +1,82 @@
+/* Reactor palette and glass navigation */
+:root{--bg:#060910;--ink:#edf8ff;--muted:#aabccc;--gold:#8ceeff;--line:#26394b;--cyan:#9cf4fc;--panel:#0b1420;--nav-height:86px}
+body{background:radial-gradient(ellipse 58% 34% at 77% 10%,#092841 0,transparent 85%),#060910}
+.navshell{top:12px;width:min(1320px,calc(100% - 32px));margin:12px auto 0;border:1px solid #41617995;border-radius:17px;background:#101b29eb;box-shadow:0 9px 38px #0008,inset 0 -8px 32px #2775c012}
+.navshell .top{width:calc(100% - 36px);min-height:62px}
+.navshell nav a[aria-current]::after{background:#7aeafa;box-shadow:0 0 10px #6cfaff}
+.read-progress{left:11px;right:11px;bottom:0;background:linear-gradient(90deg,#525bf0,#69ecf3,#aaf8ff)}
+.motion,.outline{border-color:#497186;background:#102130}.motion:hover,.outline:hover{background:#142d3b;border-color:#86dce9}
+.cta,.filters button[aria-pressed=true]{background:#9eeefa;color:#071923;border-color:#9eeefa}.cta:hover{background:#d0faff}
+.hero h1 em{color:#94ebff;text-shadow:0 0 36px #06bfff30}
+.headline{color:#d6edf7}.hero-label{display:flex;align-items:center;gap:.55rem}
+.rail{background:#0b1520;color:#aad2e2}
+.project.flagship{border-color:#38728d}.project-media{background:radial-gradient(ellipse at 50% 43%,#183d55,#0c1b2a 65%,#0b1320)}
+.project-media img{border-color:#a1e6fa72;box-shadow:0 12px 35px #0008}.media-caption{color:#b5d2df}
+.store-graphic{background:radial-gradient(ellipse,#223951,#101d2d 58%,#0c1523);border-color:#31465b}
+.tags li{color:#d6e9f3;border:1px solid #284257;background:#102231}.flow strong{color:#e2f3fc}
+.filters button{border-color:#416178;min-height:46px}
+
+/* A 2D scene with a perspective grid and layered reactor assembly. */
+.chamber{aspect-ratio:1.04;border-radius:20px;border:1px solid #496f89;background:radial-gradient(ellipse at 50% 48%,#105781ae 0,#0b2a43 35%,#07101b 72%);box-shadow:0 12px 65px #0009,inset 0 0 90px #010811;perspective:1000px}
+.chamber::before,.chamber::after{width:38px;height:38px;z-index:3}.chamber::before{top:13px;left:13px;border-radius:8px 0 0 0}.chamber::after{bottom:13px;right:13px;border-radius:0 0 8px 0}
+.chamber-grid{position:absolute;inset:-2px;pointer-events:none;opacity:.7;background:linear-gradient(#173b4e54 1px,transparent 1px),linear-gradient(90deg,#173b4e54 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse,#000 38%,#000a 66%,transparent 99%)}
+.chamber-grid::after{content:"";position:absolute;inset:63% -50% -60%;background:linear-gradient(#389cc851 1px,transparent 1px),linear-gradient(90deg,#389cc851 1px,transparent 1px);background-size:38px 38px;transform:perspective(220px) rotateX(45deg);transform-origin:50% 0}
+.chamber-sweep{position:absolute;inset:12px;pointer-events:none;border-radius:14px;background:repeating-linear-gradient(0deg,transparent 0 6px,#a4edff0d 7px 8px);mask-image:linear-gradient(180deg,transparent,#000,transparent)}
+.chamber-label,.chamber-coordinate,.chamber-caption{position:absolute;z-index:2;font:.76rem var(--mono);letter-spacing:.13em;color:#c5e8f5}
+.chamber-label{left:26px;top:25px;display:flex;align-items:center;gap:.4rem}.chamber-suffix{color:#94b6cc}
+.chamber-coordinate{right:25px;top:25px}.chamber-coordinate span{color:#8bf5ff;margin:0 .27rem}
+.chamber-caption{left:25px;right:29px;bottom:24px;display:flex;justify-content:space-between;gap:8px;color:#a5cadb}
+.chamber-caption i,.alive{display:inline-block;width:7px;height:7px;vertical-align:.08em;border-radius:50%;background:#a0fcff;box-shadow:0 0 12px #27eaff;animation:status-pulse 3.6s ease-in-out infinite}
+.chamber-caption i{margin-right:.4rem}
+.reactor-frame{position:absolute;inset:6%;display:grid;place-items:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .26s ease-out}
+.core-art{width:100%;height:100%;filter:drop-shadow(0 14px 30px #2be7fc21)}
+.field-orbit,.field-rotor,.field-heart,.field-circuit{transform-origin:260px 260px;transform-box:view-box}
+.field-orbit{animation:field-spin 34s linear infinite}
+.field-rotor{animation:field-spin 59s linear reverse infinite}
+.field-circuit{animation:status-pulse 4.6s ease-in-out infinite}
+.field-heart{animation:core-pulse 3.6s ease-in-out infinite}
+@keyframes field-spin{to{transform:rotate(360deg)}}
+@keyframes core-pulse{0%,100%{opacity:.72;transform:scale(.972)}48%{opacity:1;transform:scale(1.035)}}
+@keyframes status-pulse{0%,100%{opacity:.68}50%{opacity:1}}
+html[data-motion=off] .reactor-frame{transform:none}
+
+/* Timeline inspired by the reference: alternate card and label at each node. */
+.arc-track{position:relative;display:grid;gap:clamp(1.5rem,4vw,3.6rem);grid-template-columns:minmax(0,1fr);padding:1rem 0 1.1rem;background:transparent;overflow:visible;isolation:isolate}
+.arc-track::before,.arc-track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;pointer-events:none;transform:translateX(-50%);z-index:-1}
+.arc-track::before{background:#244556}
+.arc-track::after{background:linear-gradient(180deg,#607efc,#2fe8f0);box-shadow:0 0 15px #46ebf980;transform:translateX(-50%) scaleY(var(--track-progress,1));transform-origin:top}
+.skill-step,.profile-step{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.45rem,10vw,7.5rem) minmax(0,1fr);align-items:center;min-width:0}
+.skill-step .skill,.profile-step .profile-row{grid-column:3;grid-row:1}
+.skill-step:nth-child(even) .skill,.profile-step:nth-child(even) .profile-row{grid-column:1}
+.skill-marker,.profile-stamp{grid-column:1;grid-row:1;justify-self:end;text-align:right;color:#b8e8f6}
+.skill-step:nth-child(even) .skill-marker,.profile-step:nth-child(even) .profile-stamp{grid-column:3;justify-self:start;text-align:left}
+.skill-marker{margin:0;font-family:var(--mono)}
+.skill-marker span,.profile-stamp{display:inline-block;border:1px solid #325e75;border-radius:999px;background:#0a1824;color:#aee8f8;padding:.55rem .8rem;font-size:.8rem}
+.skill-marker small{display:block;margin-top:.44rem;color:#a6b9c9;font:normal .79rem system-ui}
+.skill-node{grid-column:2;grid-row:1;justify-self:center;display:grid;place-items:center;width:55px;height:55px;border-radius:50%;border:1px solid #5c839a;background:radial-gradient(ellipse at 30% 20%,#174259,#0b1726 70%);font:700 .9rem var(--mono);color:#bceefa;z-index:1}
+[data-step][data-energized] .skill-node{background:radial-gradient(ellipse at 33% 25%,#2caac4,#11364b 76%);border-color:#a5efff;box-shadow:0 0 20px #32d7fa52}
+.skill,.profile-step .profile-row{border:1px solid #34566d;border-radius:14px;background:linear-gradient(135deg,#101f30,#0a131f 75%);box-shadow:0 14px 40px #0002;padding:clamp(1.15rem,3vw,2.1rem)}
+.skill .tags{margin-top:.85rem}.skill p:not(.label){margin:.65rem 0}.skill-step:nth-child(even) .skill,.profile-step:nth-child(even) .profile-row{border-color:#2c7588}
+.skills-grid[data-filtered=true]{max-width:none;grid-template-columns:minmax(0,1fr)}
+.skills-grid[data-filtered=true] .skill{grid-column:3}.skills-grid[data-filtered=true] .skill-marker{grid-column:1;text-align:right;justify-self:end}
+.about{display:block}.about .muted{max-width:57ch;margin-bottom:2.5rem}
+.profile-stamp{font-family:var(--mono);white-space:normal}
+html[data-reveal=on] .skill-step .skill,html[data-reveal=on] .profile-step .profile-row{transition:opacity .5s ease,transform .58s cubic-bezier(.22,.75,.27,1)}
+html[data-reveal=on] [data-step]:not([data-entered]) .skill,html[data-reveal=on] [data-step]:not([data-entered]) .profile-row{transform:translate(22px,10px);opacity:0}
+html[data-reveal=on] [data-step]:nth-child(even):not([data-entered]) .skill,html[data-reveal=on] [data-step]:nth-child(even):not([data-entered]) .profile-row{transform:translate(-22px,10px)}
+[data-step]:focus-within .skill,[data-step]:focus-within .profile-row{opacity:1!important;transform:none!important}
+.filters{margin-bottom:2rem}
+@media(max-width:700px){
+ :root{--nav-height:120px}
+ .navshell{top:7px;width:calc(100% - 20px);margin-top:7px;border-radius:12px}.navshell .top{width:calc(100% - 21px)}
+ .navshell .top nav{font-size:.87rem;gap:.35rem}.navshell nav a{padding:.38rem .03rem}
+ .chamber{aspect-ratio:1.07}.chamber-label,.chamber-coordinate{top:20px;font-size:.63rem}.chamber-label{left:19px}.chamber-coordinate{right:19px}
+ .chamber-caption{left:18px;right:19px;bottom:18px;font-size:.63rem}
+ .arc-track::before,.arc-track::after{left:21px}
+ .skill-step,.profile-step{grid-template-columns:42px minmax(0,1fr);column-gap:.67rem;row-gap:.65rem}
+ .arc-track .skill-step .skill,.arc-track .profile-step .profile-row{grid-column:2;grid-row:2}
+ .arc-track .skill-step .skill-marker,.arc-track .profile-step .profile-stamp{grid-column:2;grid-row:1;justify-self:start;text-align:left}
+ .skill-node{grid-column:1;grid-row:1/3;width:39px;height:39px;font-size:.74rem}
+ .arc-track [data-step] .skill,.arc-track [data-step] .profile-row{padding:1rem}
+ html[data-reveal=on] [data-step]:not([data-entered]) .skill,html[data-reveal=on] [data-step]:not([data-entered]) .profile-row{transform:translateY(10px)}
+}
