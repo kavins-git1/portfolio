@@ -91,7 +91,7 @@
     buttons.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
     cards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.group !== filter; });
     grid.dataset.filtered = String(filter !== 'all');
-    live.textContent = filter === 'all' ? 'Showing all 19 skills.' : 'Showing ' + button.textContent + ' skills.';
+    live.textContent = filter === 'all' ? 'Showing all ' + document.querySelectorAll('#skills .skill-tile').length + ' skills.' : 'Showing ' + button.textContent + ' skills.';
     queueUpdate();
   }));
 })();
